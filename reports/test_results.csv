@@ -1,0 +1,31 @@
+Test Case,Message,Expected,Model,Predicted,Correct,Prediction Time (ms)
+1,Congratulations! You won a free prize. Call now!,SPAM,Naive Bayes,SPAM,True,0.4425000006449409
+1,Congratulations! You won a free prize. Call now!,SPAM,Logistic Regression,SPAM,True,0.42919999941659626
+1,Congratulations! You won a free prize. Call now!,SPAM,Linear SVM,SPAM,True,0.67629999921337
+2,"Hey, are we meeting tomorrow for lunch?",HAM,Naive Bayes,HAM,True,0.4315999995014863
+2,"Hey, are we meeting tomorrow for lunch?",HAM,Logistic Regression,HAM,True,0.4098999997950159
+2,"Hey, are we meeting tomorrow for lunch?",HAM,Linear SVM,HAM,True,0.44859999979962595
+3,URGENT! Claim your cash reward immediately!,SPAM,Naive Bayes,SPAM,True,0.34580000010464573
+3,URGENT! Claim your cash reward immediately!,SPAM,Logistic Regression,SPAM,True,0.35849999949277844
+3,URGENT! Claim your cash reward immediately!,SPAM,Linear SVM,SPAM,True,0.5319000001691165
+4,Please bring your notebook to class tomorrow.,HAM,Naive Bayes,HAM,True,0.26530000013735844
+4,Please bring your notebook to class tomorrow.,HAM,Logistic Regression,HAM,True,0.29349999931582715
+4,Please bring your notebook to class tomorrow.,HAM,Linear SVM,HAM,True,0.7230999999592314
+5,You have won a free vacation. Click here to claim.,SPAM,Naive Bayes,SPAM,True,0.2739000001383829
+5,You have won a free vacation. Click here to claim.,SPAM,Logistic Regression,SPAM,True,0.4727000005004811
+5,You have won a free vacation. Click here to claim.,SPAM,Linear SVM,SPAM,True,0.6575999996130122
+6,I will call you when I reach home.,HAM,Naive Bayes,HAM,True,0.4343999999036896
+6,I will call you when I reach home.,HAM,Logistic Regression,HAM,True,0.3608999995776685
+6,I will call you when I reach home.,HAM,Linear SVM,HAM,True,0.5608999999822117
+7,WINNER! Get your free mobile recharge now!,SPAM,Naive Bayes,SPAM,True,0.29149999954825034
+7,WINNER! Get your free mobile recharge now!,SPAM,Logistic Regression,SPAM,True,0.3496000008453848
+7,WINNER! Get your free mobile recharge now!,SPAM,Linear SVM,SPAM,True,0.7238000007419032
+8,Happy birthday! Hope you have a wonderful day.,HAM,Naive Bayes,HAM,True,0.2991999999721884
+8,Happy birthday! Hope you have a wonderful day.,HAM,Logistic Regression,HAM,True,0.3637999998318264
+8,Happy birthday! Hope you have a wonderful day.,HAM,Linear SVM,HAM,True,0.47369999992952216
+9,Your account has been selected for a cash prize.,SPAM,Naive Bayes,SPAM,True,0.36300000010669464
+9,Your account has been selected for a cash prize.,SPAM,Logistic Regression,SPAM,True,0.38419999964389717
+9,Your account has been selected for a cash prize.,SPAM,Linear SVM,SPAM,True,0.7432000002154382
+10,Can you send me the assignment before evening?,HAM,Naive Bayes,HAM,True,0.330500000018219
+10,Can you send me the assignment before evening?,HAM,Logistic Regression,HAM,True,0.3088000003117486
+10,Can you send me the assignment before evening?,HAM,Linear SVM,HAM,True,0.4415000003064051
