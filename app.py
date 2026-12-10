@@ -310,8 +310,15 @@ elif page == "Smart Model Arena":
                 hide_index=True
             )
 
-            # Majority voting
+                        # ==========================================
+            # MODEL DISAGREEMENT ANALYSIS
+            # ==========================================
 
+            st.divider()
+
+            st.subheader("🧠 Model Disagreement Analysis")
+
+            # Count predictions
             spam_votes = sum(
                 r["Prediction"] == "SPAM"
                 for r in results
@@ -319,19 +326,39 @@ elif page == "Smart Model Arena":
 
             ham_votes = len(results) - spam_votes
 
+            total_models = len(results)
+
             majority = (
                 "SPAM" if spam_votes > ham_votes
                 else "NOT SPAM"
             )
 
             agreement = (
-                max(spam_votes, ham_votes) / len(results)
+                max(spam_votes, ham_votes) / total_models
             ) * 100
 
-            st.divider()
+            # Identify minority models
+            minority_models = [
+                r["Model"]
+                for r in results
+                if r["Prediction"] != majority
+            ]
 
-            st.subheader("🏆 Arena Results")
+            # Agreement status
+            if agreement == 100:
+                status = "UNANIMOUS AGREEMENT"
+                st.success(
+                    "✅ All models agree on the prediction!"
+                )
 
+            else:
+                status = "MODEL DISAGREEMENT"
+                st.warning(
+                    "⚠️ Model disagreement detected! "
+                    "Manual review is recommended."
+                )
+
+            # Display main metrics
             col1, col2, col3 = st.columns(3)
 
             col1.metric(
@@ -345,24 +372,63 @@ elif page == "Smart Model Arena":
             )
 
             col3.metric(
-                "Models Tested",
-                "3"
+                "Disagreeing Models",
+                str(len(minority_models))
             )
 
-            if agreement == 100:
+            # Vote distribution
+            st.markdown("### 📊 Prediction Vote Distribution")
 
-                st.success(
-                    "All three models agree on the prediction!"
+            vote_data = pd.DataFrame({
+                "Prediction": ["SPAM", "NOT SPAM"],
+                "Number of Votes": [spam_votes, ham_votes]
+            })
+
+            st.bar_chart(
+                vote_data.set_index("Prediction")
+            )
+
+            # Detailed analysis
+            st.markdown("### 🔍 Detailed Analysis")
+
+            st.write(f"**Analysis Status:** {status}")
+
+            st.write(
+                f"**Spam Votes:** {spam_votes} out of {total_models}"
+            )
+
+            st.write(
+                f"**Legitimate Votes:** {ham_votes} out of {total_models}"
+            )
+
+            if minority_models:
+
+                st.error(
+                    "Models disagreeing with the majority: "
+                    + ", ".join(minority_models)
+                )
+
+                st.info(
+                    "Interpretation: Different algorithms "
+                    "identified different patterns in this message. "
+                    "The message should be reviewed carefully."
                 )
 
             else:
 
-                st.warning(
-                    "The models disagree. Consider reviewing "
-                    "the message carefully."
+                st.success(
+                    "Interpretation: All three algorithms "
+                    "produced the same classification."
                 )
 
-            st.subheader("Prediction Comparison")
+            st.caption(
+                "Note: Majority voting is a decision-support "
+                "mechanism. Agreement between models does not "
+                "guarantee that a prediction is correct."
+            )
+
+            # Confidence comparison
+            st.markdown("### 📈 Model Confidence Comparison")
 
             chart_data = results_df.set_index("Model")[
                 "Confidence (%)"
@@ -375,7 +441,6 @@ elif page == "Smart Model Arena":
                 "probability for its predicted class. "
                 "It is not a guarantee of correctness."
             )
-
 
 # ==========================================
 # 10. MODEL PERFORMANCE DASHBOARD
